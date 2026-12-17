@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Untuk Sayangku, Mi Amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Caveat:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Audio Player Playlist (5 Lagu Favorit) -->
+  <audio id="bgMusic"></audio>
+
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Indikator Lagu (Terkunci: Tidak bisa di-play/pause manual) -->
+  <div class="music-toggle hidden-music locked" id="musicBtn">
+    <div class="music-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="musicText">Die For You</span>
+  </div>
+
+  <!-- Pop-up Bunga saat Amplop Dibuka -->
+  <div class="popup-overlay" id="bungaPopup" onclick="closeBungaPopup()">
+    <div class="popup-card" onclick="event.stopPropagation()">
+      <img src="bunga.png" alt="Bunga untuk Mi Amor" class="popup-bunga-img" />
+      <p class="popup-caption">Bunga spesial buat kamu yang paling cantik hari ini</p>
+      <button class="btn btn-primary" onclick="closeBungaPopup()">Makasih Sayang</button>
+    </div>
+  </div>
+
+  <!-- Pop-up Hati saat Jawab Iya -->
+  <div class="popup-overlay" id="hatiPopup">
+    <div class="popup-card hati-card">
+      <img src="hati.png" alt="Hati untuk Mi Amor" class="popup-hati-img" />
+      <p class="popup-caption">Yeay! Janji ya selamanya sama aku terus</p>
+    </div>
+  </div>
+
+  <!-- Full-Screen Interactive Universe Mode -->
+  <div class="universe-overlay" id="universeOverlay">
+    <div class="universe-aurora aurora-a"></div>
+    <div class="universe-aurora aurora-b"></div>
+    <canvas id="universeCanvas"></canvas>
+    <div id="universeInteractiveLayer"></div>
+
+    <div class="universe-top-bar">
+      <span class="universe-hint">Sentuh bintang yang bersinar terang</span>
+      <button class="universe-close-btn" onclick="closeUniverseMode()">Kembali</button>
+    </div>
+
+    <div class="star-msg-toast" id="starMsgToast">
+      <span class="star-msg-badge">Pesan dari Bintang</span>
+      <p id="starMsgText"></p>
+    </div>
+
+    <div class="universe-footer-sign">
+      <p class="signature-by">By: Lamzzy</p>
+      <p class="signature-role">pacar terbaik kamu.</p>
+    </div>
+  </div>
+
+  <div class="container" id="mainContainer">
+
+    <!-- STEP 0: PILIHAN EMOSI (CUSTOM SVG, NO EMOJI) -->
+    <div class="card active" id="step0">
+      <div class="badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L14.8 8.8L22 9.5L16.5 14.3L18.2 21.4L12 17.6L5.8 21.4L7.5 14.3L2 9.5L9.2 8.8L12 2Z"/></svg>
+        <span>Cek Perasaan Dulu</span>
+      </div>
+      <h1>Bagaimana hari ini, Mi Amor?</h1>
+      <p class="subtitle">Pilih yang paling ngegambarin perasaan kamu sekarang ya. Nanti pesannya bakal otomatis nyesuaiin buat kamu...</p>
+
+      <div class="mood-grid">
+        <button class="mood-btn" onclick="selectMood('bahagia_banget', 'Bahagia Bangett', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3"/><path d="M9 9.5c0-.6.5-1 1-1s1 .4 1 1-.5 1-1 1-1-.4-1-1zm4 0c0-.6.5-1 1-1s1 .4 1 1-.5 1-1 1-1-.4-1-1z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span>Bahagia Bangett</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood('bahagia', 'Bahagia', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14s1.4 2.2 3.5 2.2 3.5-2.2 3.5-2.2"/><line x1="9" y1="9.5" x2="9.01" y2="9.5" stroke-width="2.4"/><line x1="15" y1="9.5" x2="15.01" y2="9.5" stroke-width="2.4"/></svg>
+          </span>
+          <span>Bahagia</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood('ceria', 'Ceria', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6l-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>
+          </span>
+          <span>Ceria</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood('biasa', 'Biasa Aja', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="9.5" x2="9.01" y2="9.5" stroke-width="2.4"/><line x1="15" y1="9.5" x2="15.01" y2="9.5" stroke-width="2.4"/></svg>
+          </span>
+          <span>Biasa Aja</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood('sedih', 'Sedih', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9.5" x2="9.01" y2="9.5" stroke-width="2.4"/><line x1="15" y1="9.5" x2="15.01" y2="9.5" stroke-width="2.4"/></svg>
+          </span>
+          <span>Sedih</span>
+        </button>
+        <button class="mood-btn" onclick="selectMood('sedih_banget', 'Sedih Banget', this)">
+          <span class="mood-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/><path d="M12 7v5m0 3h.01"/></svg>
+          </span>
+          <span>Sedih Banget</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 1: AMPLOP ANIMASI -->
+    <div class="card" id="step1">
+      <div class="badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L14.8 8.8L22 9.5L16.5 14.3L18.2 21.4L12 17.6L5.8 21.4L7.5 14.3L2 9.5L9.2 8.8L12 2Z"/></svg>
+        <span>Spesial Buat Kamu</span>
+      </div>
+      <h1>Hai Sayang, Mi Amor</h1>
+      <p class="subtitle">Ada sesuatu yang udah aku siapin khusus buat kamu. Coba sentuh amplop di bawah ini ya...</p>
+
+      <div class="envelope-wrapper" onclick="openEnvelope()">
+        <div class="envelope" id="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="letter-mini-title">Untuk Pacar Terbaikku</span>
+            <small class="envelope-hint">Surat spesial buat Mi Amor</small>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="heart-seal">
+            <svg class="icon-heart-seal" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnStep1" style="display:none;" onclick="goToStep(2)">
+        <span>Buka Pesannya</span>
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 2: FULL 9-PIECE JIGSAW PUZZLE -->
+    <div class="card" id="step2">
+      <div class="puzzle-top-bar">
+        <div class="badge" style="margin-bottom:0;">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"/></svg>
+          <span>Susun Foto Kamu</span>
+        </div>
+        <div class="lives-box" id="livesBox">
+          <span>Kesempatan:</span>
+          <div class="lives-hearts" id="livesHearts"></div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:10px;">Susun Sampai Utuh, Mi Amor</h2>
+      <p class="subtitle">Ikutin bayangan & bentuk potongan di papan biar gampang ya!</p>
+
+      <div class="puzzle-inline-toast" id="puzzleInlineToast">Berhasil, lanjut lagi Mi Amor</div>
+
+      <div class="puzzle-stage">
+        <div class="puzzle-heart-pulse" id="puzzleHeartPulse">
+          <img src="hati.png" alt="Love Pulse" />
+        </div>
+
+        <div class="jigsaw-wrapper" id="jigsawWrapper">
+          <canvas id="jigsawBoardCanvas"></canvas>
+          <div class="completed-photo-layer" id="completedPhotoLayer">
+            <img src="you.jpg" alt="Bidadari Mi Amor" />
+            <div class="bidadari-banner">
+              <span id="bidadariText"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pieces-tray-label">Geser potongan ke papan atas (atau tap lalu tap posisinya)</div>
+      <div class="pieces-tray-scroll" id="piecesTray"></div>
+
+      <div class="quiz-feedback" id="puzzleFeedback">Ayo susun pelan-pelan, kamu pasti bisa!</div>
+
+      <div class="dual-actions" id="puzzleLoseActions" style="display:none;">
+        <button class="btn btn-secondary-full" onclick="initJigsawPuzzle()">Coba Lagi</button>
+        <button class="btn btn-primary" onclick="skipPuzzleToVideo()">Skip Puzzle</button>
+      </div>
+
+      <button class="btn btn-primary" id="btnStep2Next" style="display:none;" onclick="goToStep(3)">
+        <span>Lanjut ke Kejutan Berikutnya</span>
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 3: BOX KADO 3D + VIDEO EDIT.MP4 (TERKUNCI SAMPAI SELESAI) -->
+    <div class="card" id="step3">
+      <div class="badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span>Hadiah Untukmu</span>
+      </div>
+      <h2>Buat Bidadari Aku, Mi Amor</h2>
+      <p class="subtitle" id="videoStepSubtitle" style="margin-bottom:14px;">Ada kado kecil buat kamu. Ketuk kotaknya buat membuka isinya...</p>
+
+      <!-- 3D GIFT BOX STAGE -->
+      <div class="gift-stage" id="giftStage" onclick="openGiftBox()">
+        <div class="gift-box-3d" id="giftBox3d">
+          <div class="gift-lid">
+            <div class="gift-ribbon-top"></div>
+          </div>
+          <div class="gift-body">
+            <div class="gift-ribbon-v"></div>
+            <div class="gift-ribbon-h"></div>
+          </div>
+        </div>
+        <span class="gift-tap-label">Ketuk untuk membuka</span>
+      </div>
+
+      <!-- VIDEO EDIT.MP4 (Muncul setelah kado terbuka) -->
+      <div class="video-cinema-box locked-video" id="videoCinemaBox" style="display:none;">
+        <div class="clean-fade-opening" id="cinemaOpening"></div>
+        <video id="specialVideo" src="edit.mp4" playsinline disablePictureInPicture></video>
+        <div class="video-progress-bar">
+          <div class="video-progress-fill" id="videoProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="video-lock-status" id="videoLockStatus" style="display:none;">Tonton video sampai habis untuk lanjut...</div>
+
+      <button class="btn btn-primary" id="btnStep3Next" style="display:none;" onclick="finishVideoStep()">
+        <span>Lanjut</span>
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 4: TOMBOL LARI + CUKING.PNG + HATI.PNG -->
+    <div class="card" id="step4">
+      <div class="badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <span>Pertanyaan Penting</span>
+      </div>
+      <h2>Janji ya bakal terus bareng aku terus?</h2>
+      <p class="subtitle">Jawab jujur ya, Mi Amor. Jangan pencet "Nggak" awas aja</p>
+
+      <div class="cuking-mascot-wrap">
+        <img src="cuking.png" alt="Cuking Gemas" class="cuking-img" id="cukingImg" />
+      </div>
+
+      <div class="runaway-area" id="runawayArea">
+        <button class="btn-yes" onclick="acceptLove()">Iya, Janji</button>
+        <button class="btn-no" id="noBtn">Nggak</button>
+      </div>
+      <div class="tease-bubble" id="teaseText"></div>
+    </div>
+
+    <!-- STEP 5: WINDOWS CLASSIC TEXT (DETEKSI EMOSI) + CAMERA.PNG ROLL -->
+    <div class="card" id="step5">
+      <div class="badge">
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L14.8 8.8L22 9.5L16.5 14.3L18.2 21.4L12 17.6L5.8 21.4L7.5 14.3L2 9.5L9.2 8.8L12 2Z"/></svg>
+        <span id="moodBadgeLabel">Untuk Mi Amor</span>
+      </div>
+      <h2>Semangat Terus Ya, Sayangku</h2>
+
+      <div class="wmp-frame">
+        <img src="windows.jpg" alt="Windows Media Player" class="wmp-bg-img" />
+        <div class="wmp-screen-overlay">
+          <div class="wmp-win-header">
+            <span>Pesan_Untuk_Mi_Amor.txt - Notepad</span>
+          </div>
+          <div class="wmp-win-body" id="letterText"></div>
+        </div>
+      </div>
+
+      <div class="camera-roll-container" id="cameraRollBox">
+        <img src="camera.png" alt="Camera Memories" class="camera-roll-img" />
+      </div>
+
+      <div class="music-playing-card">
+        <div class="music-disc">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </div>
+        <div>
+          <p class="song-title" id="nowPlayingCardTitle">Playlist Spesial Mi Amor</p>
+          <p class="song-status">5 lagu favorit kamu lagi diputar otomatis</p>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnStep5Next" style="display:none;" onclick="goToStep(6)">
+        <span>Buka Buku Daily Kamu</span>
+        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <!-- STEP 6: BUKU DAILY & PLAN TUJUAN HIDUP MI AMOR -->
+    <div class="card" id="step6">
+      <div class="canvas-header">
+        <div>
+          <div class="badge" style="margin-bottom:6px;">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            <span>Buku Daily Mi Amor</span>
+          </div>
+          <h2>Cerita & Plan Tujuan Hidup Kamu</h2>
+        </div>
+      </div>
+      <p class="subtitle" id="diaryIntroText" style="margin-bottom:14px;"></p>
+
+      <div class="diary-book-wrap" id="diaryBookWrap">
+        <div class="diary-spine"></div>
+        <div class="diary-page">
+          <div class="diary-page-header">
+            <span class="diary-date" id="diaryDate"></span>
+            <span class="diary-tag">Untuk Mi Amor</span>
+          </div>
+
+          <div class="diary-field">
+            <label for="moodInput">1. Gimana perasaan atau cerita kamu hari ini?</label>
+            <textarea id="moodInput" rows="3" placeholder="Tulis cerita atau keluh kesah kamu di sini sayang..."></textarea>
+          </div>
+
+          <div class="diary-field">
+            <label for="planInput">2. Apa plan & tujuan hidup yang pengen kamu capai?</label>
+            <textarea id="planInput" rows="4" placeholder="Tulis impian, target, atau hal-hal yang mau kamu wujudkan..."></textarea>
+          </div>
+
+          <div class="diary-footer-sign">
+            <span>Tertanda,</span>
+            <strong>Mi Amor</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-feedback" id="diaryValidationMsg">Isi kedua bagian di buku dulu ya sebelum lanjut</div>
+
+      <div class="dual-actions">
+        <button class="btn btn-secondary-full" onclick="downloadDiaryImage()">Download Buku</button>
+        <button class="btn btn-primary" onclick="finishDiaryAndGoDraw()">
+          <span>Selesai & Lanjut</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 7: STUDIO KANVAS LENGKAP -->
+    <div class="card card-canvas-mode" id="step7">
+      <div class="canvas-header">
+        <div>
+          <div class="badge" style="margin-bottom:6px;">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
+            <span>Studio Gambar Mi Amor</span>
+          </div>
+          <h2>Gambar Apa Aja, Mi Amor</h2>
+        </div>
+      </div>
+
+      <div class="canvas-type-strip">
+        <button class="ctype-btn active" onclick="switchCanvasType('malam', this)">Langit Malam</button>
+        <button class="ctype-btn" onclick="switchCanvasType('kertas', this)">Kertas</button>
+        <button class="ctype-btn" onclick="switchCanvasType('balok', this)">Balok</button>
+        <button class="ctype-btn" onclick="switchCanvasType('papan', this)">Papan</button>
+        <button class="ctype-btn" onclick="switchCanvasType('dos', this)">Dos / Kardus</button>
+        <button class="ctype-btn" onclick="switchCanvasType('grid', this)">Grid</button>
+      </div>
+
+      <div class="draw-canvas-box" id="drawCanvasBox">
+        <canvas id="freeDrawCanvas"></canvas>
+      </div>
+
+      <div class="draw-toolbar">
+        <div class="color-palette-bar">
+          <div class="color-swatches-scroll" id="quickSwatches"></div>
+          <button class="custom-palette-trigger" onclick="toggleCustomPalette()" title="Buka Custom Color Palette">
+            <span class="preview-dot" id="currentColorDot"></span>
+            <span>Palette</span>
+          </button>
+        </div>
+
+        <div class="custom-palette-panel" id="customPalettePanel">
+          <div class="palette-slider-row">
+            <span>Hue</span>
+            <input type="range" id="hueSlider" min="0" max="360" value="199" />
+          </div>
+          <div class="palette-slider-row">
+            <span>Sat</span>
+            <input type="range" id="satSlider" min="0" max="100" value="92" />
+          </div>
+          <div class="palette-slider-row">
+            <span>Light</span>
+            <input type="range" id="lightSlider" min="5" max="98" value="60" />
+          </div>
+          <div class="palette-hex-row">
+            <span id="paletteColorCode">#38BDF8</span>
+            <button class="tool-btn active" onclick="toggleCustomPalette()">Pakai</button>
+          </div>
+        </div>
+
+        <div class="brush-strip-header">
+          <span>Kuas (100+ Preset): <strong id="activeBrushName">Kuas Halus #1</strong></span>
+          <button class="tool-btn" id="btnEraser" onclick="toggleEraser()">Hapus</button>
+        </div>
+        <div class="brush-library-scroll" id="brushLibraryScroll"></div>
+
+        <div class="tool-row">
+          <div class="brush-size-wrap" style="flex:1;">
+            <span>Ukuran</span>
+            <input type="range" id="brushSize" min="1" max="42" value="7" style="flex:1;" />
+            <strong id="brushSizeVal">7</strong>
+          </div>
+          <button class="tool-btn" onclick="undoCanvas()">Undo</button>
+          <button class="tool-btn danger" onclick="clearDrawCanvas()">Bersihkan</button>
+        </div>
+      </div>
+
+      <div class="dual-actions">
+        <button class="btn btn-secondary-full" onclick="saveDrawing()">Simpan Gambar</button>
+        <button class="btn btn-primary" onclick="goToStep(8)">
+          <span>Lanjut Kuis IPA</span>
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 8: KUIS IPA VERSI BUCIN -->
+    <div class="card" id="step8">
+      <div class="puzzle-top-bar">
+        <div class="badge" style="margin-bottom:0;">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M19.8 18.4L14 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81H9.04c-.42 0-.65.48-.39.81L10 6.5v4.17L4.2 18.4c-.49.66-.02 1.6.8 1.6h14c.82 0 1.29-.94.8-1.6z"/></svg>
+          <span>Kuis IPA Spesial</span>
+        </div>
+        <span class="quiz-step-counter" id="ipaProgress">Soal 1 / 3</span>
+      </div>
+
+      <h2 style="margin-top:12px;" id="ipaTitle">Uji Kepintaran Mi Amor</h2>
+      <p class="subtitle" id="ipaQuestion"></p>
+
+      <div class="quiz-options" id="ipaOptions"></div>
+      <div class="quiz-feedback" id="ipaFeedback"></div>
+    </div>
+
+    <!-- STEP 9: SPECIAL ENDING (VIDEO DIA.MP4 + UNIVERSE MODE) -->
+    <div class="card ending-card" id="step9">
+      <div class="ending-aurora"></div>
+      <div class="ending-content">
+        <div class="badge">
+          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L14.8 8.8L22 9.5L16.5 14.3L18.2 21.4L12 17.6L5.8 21.4L7.5 14.3L2 9.5L9.2 8.8L12 2Z"/></svg>
+          <span>Always & Forever</span>
+        </div>
+
+        <div class="ending-visual-ring">
+          <video src="dia.mp4" class="ending-avatar" autoplay loop muted playsinline></video>
+          <div class="orbit-dot"></div>
+        </div>
+
+        <h1 class="ending-headline">Terima Kasih Udah Jadi Bagian Terindah di Hidupku</h1>
+        <p class="ending-subtext">
+          Dari semua rumus IPA yang rumit di alam semesta ini, cuma satu hukum yang paling pasti: hati aku selalu tertarik ke arah kamu, Mi Amor.
+        </p>
+
+        <div class="ending-quote-box">
+          <p>"Tetap jadi kamu yang ceria, kuat, dan selalu punya ruang buat cerita sama aku ya. Apa pun yang terjadi ke depannya, aku selalu ada di barisan paling depan buat dukung kamu."</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="openUniverseMode()">
+          <span>Rayakan Semesta Kita</span>
+        </button>
+
+        <div class="signature-block">
+          <div class="signature-divider"></div>
+          <p class="signature-by">By: Lamzzy</p>
+          <p class="signature-role">pacar terbaik kamu.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Drag Ghost Element for Puzzle -->
+  <canvas id="dragGhostCanvas" class="drag-ghost"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
